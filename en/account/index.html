@@ -1,0 +1,1129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10090d">
+
+  <title>My Account — MONNT OFFICIAL</title>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+
+  <style>
+    .account-page {
+      width: min(100% - 32px, 440px);
+      margin: 70px auto;
+      animation: pageEnter .75s ease both;
+    }
+
+    .account-heading {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: fadeUp .8s ease both;
+    }
+
+    .account-heading h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .account-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .account-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 15px 60px #0008;
+      animation: cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .account-card::before {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      top: -150px;
+      right: -100px;
+      border-radius: 50%;
+      background: #b51f3d;
+      filter: blur(90px);
+      opacity: .22;
+      pointer-events: none;
+      animation: glowMove 7s ease-in-out infinite alternate;
+    }
+
+    .auth-switch {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 5px;
+      margin-bottom: 24px;
+      background: var(--panel2);
+      border-radius: 10px;
+    }
+
+    .auth-switch-btn {
+      position: relative;
+      z-index: 2;
+      padding: 12px 8px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color .3s ease;
+    }
+
+    .auth-switch-btn.active {
+      color: #fff;
+    }
+
+    .auth-switch-indicator {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      width: calc(50% - 5px);
+      height: calc(100% - 10px);
+      border-radius: 8px;
+      background: var(--red);
+      transition: transform .45s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .auth-switch.register-mode .auth-switch-indicator {
+      transform: translateX(100%);
+    }
+
+    .auth-slider {
+      display: flex;
+      align-items: flex-start;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .auth-panel {
+      flex: 0 0 100%;
+      min-width: 100%;
+      display: grid;
+      gap: 14px;
+      animation: none !important;
+      transition: transform .5s cubic-bezier(.2,.8,.2,1);
+    }
+
+    .auth-slider.register-mode .auth-panel {
+      transform: translateX(-100%);
+    }
+
+    .account-form label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .account-form input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel2);
+      color: var(--white);
+      outline: none;
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+
+    .account-form input:focus {
+      border-color: var(--red2);
+      box-shadow: 0 0 14px #b51f3d35;
+    }
+
+    .account-submit,
+    .oauth-button {
+      width: 100%;
+      min-height: 45px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .account-submit {
+      border: 0;
+      background: var(--red);
+      color: white;
+      margin-top: 5px;
+    }
+
+    .account-submit:hover,
+    .oauth-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .account-submit:disabled,
+    .oauth-button:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .account-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      margin: 22px 0;
+    }
+
+    .account-divider::before,
+    .account-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .oauth-buttons {
+      display: grid;
+      gap: 10px;
+    }
+
+    .oauth-button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid var(--line);
+      background: var(--panel2);
+      color: var(--white);
+    }
+
+    .oauth-button.discord {
+      background: #5865f2;
+      border-color: #5865f2;
+    }
+
+    .oauth-button:hover {
+      box-shadow: 0 0 18px #ffffff18;
+    }
+
+    .account-message {
+      display: none;
+      position: relative;
+      z-index: 1;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .account-message.show {
+      display: block;
+    }
+
+    .account-message.error {
+      color: #ff9aaa;
+      border-color: #b51f3d66;
+      background: #b51f3d15;
+    }
+
+    .account-message.success {
+      color: #a7e8c0;
+      border-color: #4baf7655;
+      background: #4baf7615;
+    }
+
+    .account-profile {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .profile-avatar {
+      width: 68px;
+      height: 68px;
+      margin: 5px auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .profile-name {
+      font-size: 20px;
+      margin-bottom: 7px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-email {
+      color: var(--muted);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-provider {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 12px;
+    }
+
+    .logout-button {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 24px;
+      border: 1px solid #b51f3d88;
+      border-radius: 9px;
+      background: transparent;
+      color: #ff9aaa;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .account-back {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .account-back:hover {
+      color: var(--white);
+    }
+
+    .profile-edit {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .profile-edit label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .profile-edit input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel2);
+      color: var(--white);
+    }
+
+    .profile-save {
+      min-height: 42px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--red);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profile-save:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes glowMove {
+      from { transform: translate(0,0); }
+      to { transform: translate(-50px,35px); }
+    }
+
+    @media (max-width: 500px) {
+      .account-page {
+        margin: 40px auto;
+      }
+
+      .account-card {
+        padding: 20px;
+      }
+
+      .account-heading h1 {
+        font-size: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .account-page,
+      .account-heading,
+      .account-card,
+      .account-card::before {
+        animation: none !important;
+      }
+
+      .auth-panel,
+      .auth-switch-indicator,
+      .auth-switch-btn,
+      .account-submit,
+      .oauth-button {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="shell">
+
+  <header class="topbar">
+    <div class="left-tools">
+      <a class="brand" href="/en/">
+        <span class="brand-text">
+          <strong class="brand-name">MONNT.</strong>
+          <small class="brand-subtitle">COMMUNITY PLATFORM</small>
+        </span>
+      </a>
+    </div>
+
+    <div class="right-tools">
+      <a class="account-btn" href="/th/account/">TH</a>
+    </div>
+  </header>
+
+  <main class="account-page">
+
+    <div class="account-heading">
+      <h1>MONNT. <span style="color:var(--red2)">Account</span></h1>
+      <p>Sign in or create an account to use MONNT.</p>
+    </div>
+
+    <section class="account-card">
+
+      <div
+        id="accountMessage"
+        class="account-message"
+        role="status"
+        aria-live="polite">
+      </div>
+
+      <div id="authArea">
+
+        <div class="auth-switch" id="authSwitch">
+
+          <button
+            class="auth-switch-btn active"
+            id="loginTab"
+            type="button"
+            aria-pressed="true">
+            Sign In
+          </button>
+
+          <button
+            class="auth-switch-btn"
+            id="registerTab"
+            type="button"
+            aria-pressed="false">
+            Sign Up
+          </button>
+
+          <span class="auth-switch-indicator"></span>
+        </div>
+
+        <div class="auth-slider" id="authSlider">
+
+          <form class="account-form auth-panel" id="loginForm">
+
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required>
+            </label>
+
+            <label>
+              Password
+              <input
+                type="password"
+                name="password"
+                placeholder="Your password"
+                autocomplete="current-password"
+                required>
+            </label>
+
+            <button class="account-submit" type="submit">
+              Sign In
+            </button>
+
+          </form>
+
+          <form class="account-form auth-panel" id="registerForm">
+
+            <label>
+              Display Name
+              <input
+                type="text"
+                name="displayName"
+                placeholder="Your name"
+                autocomplete="nickname"
+                maxlength="40"
+                required>
+            </label>
+
+            <label>
+              Email
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required>
+            </label>
+
+            <label>
+              Password
+              <input
+                type="password"
+                name="password"
+                placeholder="Create a password"
+                minlength="8"
+                autocomplete="new-password"
+                required>
+            </label>
+
+            <button class="account-submit" type="submit">
+              Create Account
+            </button>
+
+          </form>
+
+        </div>
+
+        <div class="account-divider" id="accountDivider">
+          Or continue with
+        </div>
+
+        <div class="oauth-buttons" id="oauthButtons">
+
+          <button
+            class="oauth-button"
+            type="button"
+            id="googleLogin">
+            <strong style="color:#4285F4">G</strong>
+            Continue with Google
+          </button>
+
+          <button
+            class="oauth-button discord"
+            type="button"
+            id="discordLogin">
+            Continue with Discord
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="account-profile" id="accountProfile" hidden>
+
+        <div class="profile-avatar" id="profileAvatar">M</div>
+
+        <h2 class="profile-name" id="profileName">MONNT Member</h2>
+
+        <p class="profile-email" id="profileEmail"></p>
+
+        <p class="profile-provider" id="profileProvider"></p>
+
+        <form class="profile-edit" id="profileEditForm">
+          <label>
+            Display Name
+            <input
+              type="text"
+              id="editDisplayName"
+              maxlength="80"
+              minlength="1"
+              required
+              placeholder="Enter your display name">
+          </label>
+
+          <button
+            class="profile-save"
+            id="saveProfileButton"
+            type="submit">
+            Save Profile
+          </button>
+        </form>
+
+        <button
+          class="logout-button"
+          id="logoutButton"
+          type="button">
+          Sign Out
+        </button>
+
+      </div>
+
+    </section>
+
+    <a class="account-back" href="/en/">
+      ← Back to Home
+    </a>
+
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const SUPABASE_URL =
+    "https://twuuqgzrncdbjznqmuwy.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_u1MGbjQ5cXesnTpFn1AS-A_x0bzTK03";
+
+  const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  const redirectUrl =
+    window.location.origin + window.location.pathname;
+
+  const $ = id => document.getElementById(id);
+
+  const loginTab = $("loginTab");
+  const registerTab = $("registerTab");
+  const loginForm = $("loginForm");
+  const registerForm = $("registerForm");
+  const authSwitch = $("authSwitch");
+  const authSlider = $("authSlider");
+  const authArea = $("authArea");
+  const accountProfile = $("accountProfile");
+  const accountMessage = $("accountMessage");
+  const accountDivider = $("accountDivider");
+  const oauthButtons = $("oauthButtons");
+  const googleLogin = $("googleLogin");
+  const discordLogin = $("discordLogin");
+  const logoutButton = $("logoutButton");
+  const profileEditForm = $("profileEditForm");
+  const editDisplayName = $("editDisplayName");
+  const saveProfileButton = $("saveProfileButton");
+
+  let busy = false;
+  let registerMode = false;
+  let currentUser = null;
+  let profileRequestId = 0;
+
+  function showMessage(message, type = "success") {
+    accountMessage.textContent = message;
+    accountMessage.className =
+      "account-message show " + type;
+  }
+
+  function clearMessage() {
+    accountMessage.textContent = "";
+    accountMessage.className = "account-message";
+  }
+
+  function setBusy(value) {
+    busy = value;
+
+    setFormEnabled(loginForm, !value && !registerMode);
+    setFormEnabled(registerForm, !value && registerMode);
+
+    googleLogin.disabled = value;
+    discordLogin.disabled = value;
+    logoutButton.disabled = value;
+    saveProfileButton.disabled = value;
+  }
+
+  function setFormEnabled(form, enabled) {
+    form.querySelectorAll("input, button").forEach(element => {
+      element.disabled = !enabled;
+    });
+  }
+
+  function showLogin() {
+    registerMode = false;
+
+    loginTab.classList.add("active");
+    registerTab.classList.remove("active");
+
+    loginTab.setAttribute("aria-pressed", "true");
+    registerTab.setAttribute("aria-pressed", "false");
+
+    authSwitch.classList.remove("register-mode");
+    authSlider.classList.remove("register-mode");
+
+    setFormEnabled(loginForm, !busy);
+    setFormEnabled(registerForm, false);
+  }
+
+  function showRegister() {
+    registerMode = true;
+
+    registerTab.classList.add("active");
+    loginTab.classList.remove("active");
+
+    registerTab.setAttribute("aria-pressed", "true");
+    loginTab.setAttribute("aria-pressed", "false");
+
+    authSwitch.classList.add("register-mode");
+    authSlider.classList.add("register-mode");
+
+    setFormEnabled(loginForm, false);
+    setFormEnabled(registerForm, !busy);
+  }
+
+  loginTab.addEventListener("click", () => {
+    if (!busy) {
+      clearMessage();
+      showLogin();
+    }
+  });
+
+  registerTab.addEventListener("click", () => {
+    if (!busy) {
+      clearMessage();
+      showRegister();
+    }
+  });
+
+  function getProvider(user) {
+    return user.app_metadata?.provider ||
+      user.identities?.find(identity =>
+        identity.provider
+      )?.provider ||
+      "email";
+  }
+
+  function getMetadata(user) {
+    return user.user_metadata || {};
+  }
+
+  function getDisplayName(user) {
+    const metadata = getMetadata(user);
+
+    return (
+      metadata.display_name ||
+      metadata.full_name ||
+      metadata.name ||
+      user.email?.split("@")[0] ||
+      "MONNT Member"
+    );
+  }
+
+  function getAvatarUrl(user) {
+    const metadata = getMetadata(user);
+
+    return (
+      metadata.avatar_url ||
+      metadata.picture ||
+      metadata.avatar ||
+      null
+    );
+  }
+
+  function renderProfile(user, profile) {
+    const name =
+      profile?.display_name ||
+      getDisplayName(user);
+
+    const avatar =
+      profile?.avatar_url ||
+      getAvatarUrl(user);
+
+    $("profileName").textContent = name;
+    $("profileEmail").textContent =
+      user.email || "Email unavailable";
+
+    $("profileProvider").textContent = {
+      email: "Signed in with Email",
+      google: "Signed in with Google",
+      discord: "Signed in with Discord"
+    }[getProvider(user)] ||
+      "Signed in via " + getProvider(user);
+
+    editDisplayName.value = name;
+
+    const avatarElement = $("profileAvatar");
+    avatarElement.replaceChildren();
+
+    if (avatar) {
+      const img = document.createElement("img");
+      img.src = avatar;
+      img.alt = "Profile picture";
+      img.referrerPolicy = "no-referrer";
+
+      img.onerror = () => {
+        avatarElement.textContent =
+          name.trim().charAt(0).toUpperCase() || "M";
+      };
+
+      avatarElement.appendChild(img);
+    } else {
+      avatarElement.textContent =
+        name.trim().charAt(0).toUpperCase() || "M";
+    }
+  }
+
+  async function loadProfile(user) {
+    const requestId = ++profileRequestId;
+
+    currentUser = user;
+
+    if (!user) return;
+
+    try {
+      const { data: existing, error: readError } =
+        await supabase
+          .from("profiles")
+          .select("id, display_name, locale, avatar_url")
+          .eq("id", user.id)
+          .maybeSingle();
+
+      if (readError) throw readError;
+
+      let profile = existing;
+
+      if (!profile) {
+        const newProfile = {
+          id: user.id,
+          display_name: getDisplayName(user),
+          locale: "en",
+          avatar_url: getAvatarUrl(user)
+        };
+
+        const { data, error } = await supabase
+          .from("profiles")
+          .upsert(newProfile, { onConflict: "id" })
+          .select("id, display_name, locale, avatar_url")
+          .single();
+
+        if (error) throw error;
+
+        profile = data;
+      }
+
+      if (
+        requestId !== profileRequestId ||
+        currentUser?.id !== user.id
+      ) return;
+
+      renderProfile(user, profile);
+
+    } catch (error) {
+      console.error("MONNT profile error:", error);
+
+      if (requestId === profileRequestId) {
+        renderProfile(user, null);
+
+        showMessage(
+          "You are signed in, but your profile could not be loaded: " +
+          error.message,
+          "error"
+        );
+      }
+    }
+  }
+
+  function renderUser(user) {
+    if (!user) {
+      profileRequestId++;
+      currentUser = null;
+
+      authArea.hidden = false;
+      accountProfile.hidden = true;
+
+      accountDivider.hidden = false;
+      oauthButtons.hidden = false;
+
+      showLogin();
+      return;
+    }
+
+    currentUser = user;
+
+    authArea.hidden = true;
+    accountProfile.hidden = false;
+
+    accountDivider.hidden = true;
+    oauthButtons.hidden = true;
+
+    loadProfile(user);
+  }
+
+  loginForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    clearMessage();
+
+    const formData = new FormData(loginForm);
+    const email = String(formData.get("email")).trim();
+    const password = String(formData.get("password"));
+
+    setBusy(true);
+
+    try {
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
+
+      if (error) throw error;
+
+      renderUser(data.user);
+      loginForm.reset();
+
+      showMessage("Signed in successfully");
+
+    } catch (error) {
+      showMessage(
+        error.message || "Unable to sign in",
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  registerForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy) return;
+
+    clearMessage();
+
+    const formData = new FormData(registerForm);
+
+    const displayName =
+      String(formData.get("displayName")).trim();
+
+    const email =
+      String(formData.get("email")).trim();
+
+    const password =
+      String(formData.get("password"));
+
+    if (!displayName) {
+      showMessage("Please enter a display name", "error");
+      return;
+    }
+
+    setBusy(true);
+
+    try {
+      const { data, error } =
+        await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: {
+              display_name: displayName
+            },
+            emailRedirectTo: redirectUrl
+          }
+        });
+
+      if (error) throw error;
+
+      registerForm.reset();
+
+      if (data.session && data.user) {
+        renderUser(data.user);
+        showMessage("Account created successfully");
+      } else {
+        showLogin();
+        showMessage(
+          "Registration successful. Please check your email to confirm your account."
+        );
+      }
+
+    } catch (error) {
+      showMessage(
+        error.message || "Unable to create account",
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  async function signInWithProvider(provider) {
+    if (busy) return;
+
+    clearMessage();
+    setBusy(true);
+
+    try {
+      const { error } =
+        await supabase.auth.signInWithOAuth({
+          provider,
+          options: {
+            redirectTo: redirectUrl
+          }
+        });
+
+      if (error) throw error;
+
+    } catch (error) {
+      showMessage(
+        error.message || "Unable to sign in",
+        "error"
+      );
+
+      setBusy(false);
+    }
+  }
+
+  googleLogin.addEventListener("click", () => {
+    signInWithProvider("google");
+  });
+
+  discordLogin.addEventListener("click", () => {
+    signInWithProvider("discord");
+  });
+
+  profileEditForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if (busy || !currentUser) return;
+
+    const displayName = editDisplayName.value.trim();
+
+    if (!displayName) {
+      showMessage("Please enter a display name", "error");
+      return;
+    }
+
+    setBusy(true);
+    clearMessage();
+
+    try {
+      const { data, error } = await supabase
+        .from("profiles")
+        .update({
+          display_name: displayName
+        })
+        .eq("id", currentUser.id)
+        .select("id, display_name, locale, avatar_url")
+        .single();
+
+      if (error) throw error;
+
+      renderProfile(currentUser, data);
+
+      showMessage("Profile saved successfully");
+
+    } catch (error) {
+      showMessage(
+        "Unable to save profile: " + error.message,
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    if (busy) return;
+
+    setBusy(true);
+    clearMessage();
+
+    try {
+      const { error } = await supabase.auth.signOut();
+
+      if (error) throw error;
+
+      renderUser(null);
+      showMessage("Signed out successfully");
+
+    } catch (error) {
+      showMessage(
+        error.message || "Unable to sign out",
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+  });
+
+  supabase.auth.onAuthStateChange((event, session) => {
+    renderUser(session?.user || null);
+
+    if (event === "SIGNED_IN") {
+      showMessage("Signed in successfully");
+    }
+  });
+
+  showLogin();
+
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) {
+      showMessage(
+        "Unable to check account status",
+        "error"
+      );
+      return;
+    }
+
+    renderUser(data.session?.user || null);
+  });
+
+})();
+</script>
+
+</body>
+</html>
