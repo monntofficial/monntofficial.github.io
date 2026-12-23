@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="th">
 <head>
@@ -203,9 +204,18 @@
       color: var(--white);
     }
 
+    /* OAuth brand logos */
+    .oauth-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      display: block;
+    }
+
     .oauth-button.discord {
       background: #5865f2;
       border-color: #5865f2;
+      color: #fff;
     }
 
     .oauth-button:hover {
@@ -258,6 +268,14 @@
       color: white;
       font-size: 25px;
       font-weight: 800;
+      overflow: hidden;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
     .profile-name {
@@ -301,6 +319,43 @@
 
     .account-back:hover {
       color: var(--white);
+    }
+
+    .profile-edit {
+      display: grid;
+      gap: 10px;
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .profile-edit label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .profile-edit input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--panel2);
+      color: var(--white);
+    }
+
+    .profile-save {
+      min-height: 42px;
+      border: 0;
+      border-radius: 9px;
+      background: var(--red);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .profile-save:disabled {
+      opacity: .55;
+      cursor: not-allowed;
     }
 
     @keyframes pageEnter {
@@ -365,54 +420,6 @@
         transition: none !important;
       }
     }
-
-    .profile-avatar {
-  overflow: hidden;
-}
-
-.profile-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 50%;
-}
-
-.profile-edit {
-  display: grid;
-  gap: 10px;
-  margin-top: 24px;
-  text-align: left;
-}
-
-.profile-edit label {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.profile-edit input {
-  width: 100%;
-  margin-top: 7px;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 9px;
-  background: var(--panel2);
-  color: var(--white);
-}
-
-.profile-save {
-  min-height: 42px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--red);
-  color: white;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.profile-save:disabled {
-  opacity: .55;
-  cursor: not-allowed;
-}
   </style>
 </head>
 
@@ -552,18 +559,56 @@
 
         <div class="oauth-buttons" id="oauthButtons">
 
+          <!-- Google OAuth -->
           <button
             class="oauth-button"
             type="button"
             id="googleLogin">
-            <strong style="color:#4285F4">G</strong>
+
+            <svg
+              class="oauth-icon"
+              viewBox="0 0 48 48"
+              role="img"
+              aria-label="Google">
+
+              <path
+                fill="#4285F4"
+                d="M48 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h13.52c-.59 3.06-2.31 5.65-4.91 7.39l7.94 6.16C45.19 37.96 48 31.72 48 24.55z"/>
+
+              <path
+                fill="#34A853"
+                d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.94-6.16c-2.2 1.48-5.01 2.36-7.97 2.36-6.12 0-11.31-4.13-13.17-9.69l-8.2 6.35C6.56 42.6 14.62 48 24 48z"/>
+
+              <path
+                fill="#FBBC05"
+                d="M10.83 28.71a14.4 14.4 0 0 1 0-9.42l-8.2-6.35a24 24 0 0 0 0 22.12z"/>
+
+              <path
+                fill="#EA4335"
+                d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.56 5.4 2.63 12.94l8.2 6.35C12.69 13.63 17.88 9.5 24 9.5z"/>
+
+            </svg>
+
             Continue with Google
           </button>
 
+          <!-- Discord OAuth -->
           <button
             class="oauth-button discord"
             type="button"
             id="discordLogin">
+
+            <svg
+              class="oauth-icon"
+              viewBox="0 0 24 24"
+              role="img"
+              aria-label="Discord"
+              fill="currentColor">
+
+              <path d="M19.73 5.08A19.4 19.4 0 0 0 14.96 3.6l-.6 1.22a18 18 0 0 0-4.72 0L9.04 3.6a19.3 19.3 0 0 0-4.78 1.48C1.24 9.53.42 13.88.83 18.17a19.6 19.6 0 0 0 5.86 2.97l1.27-2.07a12.7 12.7 0 0 1-2-.96l.49-.38a13.9 13.9 0 0 0 11.1 0l.49.38c-.64.38-1.31.7-2 .96l1.27 2.07a19.5 19.5 0 0 0 5.86-2.97c.49-4.97-.83-9.28-3.44-13.09ZM8.73 14.8c-1.08 0-1.96-.99-1.96-2.2s.86-2.2 1.96-2.2c1.1 0 1.98.99 1.96 2.2 0 1.21-.86 2.2-1.96 2.2Zm6.54 0c-1.08 0-1.96-.99-1.96-2.2s.86-2.2 1.96-2.2c1.1 0 1.98.99 1.96 2.2 0 1.21-.86 2.2-1.96 2.2Z"/>
+
+            </svg>
+
             Continue with Discord
           </button>
 
@@ -573,43 +618,43 @@
 
       <div class="account-profile" id="accountProfile" hidden>
 
-  <div class="profile-avatar" id="profileAvatar">M</div>
+        <div class="profile-avatar" id="profileAvatar">M</div>
 
-  <h2 class="profile-name" id="profileName">MONNT Member</h2>
+        <h2 class="profile-name" id="profileName">MONNT Member</h2>
 
-  <p class="profile-email" id="profileEmail"></p>
+        <p class="profile-email" id="profileEmail"></p>
 
-  <p class="profile-provider" id="profileProvider"></p>
+        <p class="profile-provider" id="profileProvider"></p>
 
-  <form class="profile-edit" id="profileEditForm">
-    <label>
-      ชื่อที่แสดง
-      <input
-        type="text"
-        id="editDisplayName"
-        maxlength="80"
-        minlength="1"
-        required
-        placeholder="ชื่อที่ต้องการแสดง">
-    </label>
+        <form class="profile-edit" id="profileEditForm">
+          <label>
+            ชื่อที่แสดง
+            <input
+              type="text"
+              id="editDisplayName"
+              maxlength="80"
+              minlength="1"
+              required
+              placeholder="ชื่อที่ต้องการแสดง">
+          </label>
 
-    <button
-      class="profile-save"
-      id="saveProfileButton"
-      type="submit">
-      บันทึกโปรไฟล์
-    </button>
-  </form>
+          <button
+            class="profile-save"
+            id="saveProfileButton"
+            type="submit">
+            บันทึกโปรไฟล์
+          </button>
+        </form>
 
-  <button
-    class="logout-button"
-    id="logoutButton"
-    type="button">
-    ออกจากระบบ
-  </button>
+        <button
+          class="logout-button"
+          id="logoutButton"
+          type="button">
+          ออกจากระบบ
+        </button>
 
-</div>
-      
+      </div>
+
     </section>
 
     <a class="account-back" href="/th/">
