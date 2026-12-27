@@ -944,3 +944,12 @@ body.menu-open .drawer {
   margin-top: 0;
   transform: none;
 }
+
+.footer-social {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
