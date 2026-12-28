@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>มีมประจำสัปดาห์ | MONNT OFFICIAL</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #111;
+      border-bottom: 2px solid #e50914;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .logo {
+      color: #fff;
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: #e50914;
+    }
+
+    main {
+      width: 100%;
+      max-width: 900px;
+      margin: auto;
+      padding: 35px 18px;
+    }
+
+    .back {
+      display: inline-block;
+      color: #aaa;
+      text-decoration: none;
+      margin-bottom: 25px;
+    }
+
+    .back:hover {
+      color: #e50914;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e50914;
+      color: white;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: clamp(27px, 6vw, 42px);
+      font-weight: 900;
+    }
+
+    h1 span {
+      color: #e50914;
+    }
+
+    .week {
+      color: #888;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .meme-list {
+      display: grid;
+      gap: 25px;
+    }
+
+    .meme-card {
+      background: #141414;
+      border: 1px solid #292929;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .meme-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .meme-caption {
+      padding: 14px 17px;
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      border-top: 1px solid #292929;
+      padding: 25px 15px;
+      color: #777;
+      font-size: 12px;
+      margin-top: 35px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 25px 12px;
+      }
+
+      .meme-list {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">MONNT <span>OFFICIAL</span></div>
+  </header>
+
+  <main>
+    <a class="back" href="/th/">← กลับหน้าหลัก</a>
+
+    <section class="heading">
+      <div class="tag">MEME OF THE WEEK</div>
+      <h1>มีม<span>ประจำสัปดาห์</span></h1>
+      <p class="week">WEEK #001</p>
+    </section>
+
+    <section class="meme-list">
+
+      <article class="meme-card">
+        <img
+          src="images/received_3060315210992732.jpeg"
+          alt="มีมประจำสัปดาห์ ภาพที่ 1"
+          loading="lazy"
+        >
+        <div class="meme-caption">MEME #001</div>
+      </article>
+
+      <article class="meme-card">
+        <img
+          src="images/received_4639624376311288.jpeg"
+          alt="มีมประจำสัปดาห์ ภาพที่ 2"
+          loading="lazy"
+        >
+        <div class="meme-caption">MEME #002</div>
+      </article>
+
+      <article class="meme-card">
+        <img
+          src="images/received_1028227203235072.jpeg"
+          alt="มีมประจำสัปดาห์ ภาพที่ 3"
+          loading="lazy"
+        >
+        <div class="meme-caption">MEME #003</div>
+      </article>
+
+    </section>
+  </main>
+
+  <footer>
+    © MONNT OFFICIAL. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
