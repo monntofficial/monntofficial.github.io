@@ -992,3 +992,104 @@ body.menu-open .drawer {
     background-position: center center;
   }
 }
+
+/* ========================================
+   MONNT OFFICIAL
+   ROUNDED FUTURISTIC TYPOGRAPHY
+======================================== */
+
+/* GLOBAL FONT */
+
+html,
+body {
+  font-family:
+    "Outfit",
+    "Noto Sans Thai",
+    sans-serif;
+}
+
+button,
+input,
+textarea,
+select,
+a {
+  font-family: inherit;
+}
+
+/* HEADINGS */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family:
+    "Outfit",
+    "Noto Sans Thai",
+    sans-serif;
+
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* HERO TITLE */
+
+.hero h1 {
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+/* BRAND */
+
+.brand,
+.brand-name,
+.footer-brand,
+.footer-brand-text strong {
+  font-family: "Outfit", "Noto Sans Thai", sans-serif;
+  font-weight: 800;
+}
+
+/* NAVIGATION */
+
+.drawer-nav a,
+.lang-btn,
+.account-btn {
+  font-family: "Outfit", "Noto Sans Thai", sans-serif;
+  font-weight: 600;
+}
+
+/* BUTTONS */
+
+.btn {
+  font-family: "Outfit", "Noto Sans Thai", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* CARD TEXT */
+
+.service strong,
+.section-head h2 {
+  font-family: "Outfit", "Noto Sans Thai", sans-serif;
+  font-weight: 700;
+}
+
+/* BODY TEXT */
+
+p,
+.service span,
+.drawer-note,
+.footer-row a {
+  font-family: "Outfit", "Noto Sans Thai", sans-serif;
+  font-weight: 400;
+}
+
+/* SMOOTH TYPOGRAPHY */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
